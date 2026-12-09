@@ -1,0 +1,79 @@
+.topbar {
+  height: 60px;
+  background-color: #ffffff;
+  border-bottom: 1px solid #e5e7eb;
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.brand-badge {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background-color: #0b57d0;
+  color: #ffffff;
+  display: grid;
+  place-items: center;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.brand-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: #111827;
+}
+
+.topbar-tabs {
+  display: flex;
+  gap: 24px;
+
+  .tab {
+    font-size: 14px;
+    color: #6b7280;
+    cursor: pointer;
+    padding: 19px 0;
+    border-bottom: 2px solid transparent;
+
+    &:hover {
+      color: #111827;
+    }
+
+    &.active {
+      color: #0b57d0;
+      font-weight: 600;
+      border-bottom-color: #0b57d0;
+    }
+  }
+}
+
+.user-profile {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #111827;
+}
+
+.avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background-color: #e0e7ff;
+  color: #0b57d0;
+  display: grid;
+  place-items: center;
+  font-size: 12px;
+  font-weight: 700;
+}

@@ -1,0 +1,10 @@
+<app-header/>
+<main class="content">
+  <section class="jobs-grid">
+    @for (item of jobs; track item.id) {
+        <app-job-card [job]="item" />
+      } @empty {
+        <p>Nenhuma vaga cadastrada no momento.</p>
+      }
+  </section>
+</main>

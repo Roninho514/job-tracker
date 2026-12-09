@@ -1,0 +1,47 @@
+<article class="job-card">
+    <div class="card-top">
+        <div class="company-logo">
+            @if (job().img; as imgUrl) {
+                <img [src]="imgUrl" alt="imagem da empresa">
+            } @else {
+                <span>{{ job().company.slice(0, 2).toUpperCase() }}</span>
+            }
+        </div>
+
+        <div class="card-heading">
+        @if (job().titleJob) {
+            <h2 class="job-title" >{{ job().titleJob }}</h2>
+        }
+        <p class="company-meta">
+            {{ job().company }} • {{ job().local }}
+        </p>
+        </div>
+    </div>
+
+    @if (job().technology.length) {
+        <div class="tech-list">
+        @for (item of job().technology; track item) {
+            <span class="tech-tag">{{ item }}</span>
+        }
+        </div>
+    }
+
+    <div class="badges-row">
+        <span class="badge badge-model">{{ job().model }}</span>
+        <span class="badge badge-status">{{ job().statusJob }}</span>
+    </div>
+
+    @if (job().applicationDate || job().salary || job().benefits?.length) {
+        <div class="card-footer">
+        @if (job().applicationDate; as appDate) {
+            <span>Aplicado em: {{ appDate.toLocaleDateString('pt-BR') }}</span>
+        }
+        @if (job().salary; as salary) {
+            <span>Faixa: {{ salary }}</span>
+        }
+        @if (job().benefits?.length) {
+            <span>Benefícios: {{ job().benefits?.join(', ') }}</span>
+        }
+        </div>
+    }
+</article>
