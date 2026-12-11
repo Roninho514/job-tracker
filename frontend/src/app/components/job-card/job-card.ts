@@ -1,4 +1,4 @@
-import { Component, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 import { Job } from '../../models/job.model';
 
 @Component({
@@ -6,6 +6,7 @@ import { Job } from '../../models/job.model';
   selector: 'app-job-card',
   styleUrl: './job-card.scss',
   templateUrl: './job-card.html',
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class JobCard {
   job = input.required<Job>();

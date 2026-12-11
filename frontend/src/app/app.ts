@@ -1,14 +1,17 @@
-import { Component, computed, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { Header } from './components/header/header';
 import { Job, statusJob } from './models/job.model';
 import { JobCard } from './components/job-card/job-card';
 import { InputFilter } from './components/shared/input-filter/input-filter';
+import { JobsService } from './services/jobsService';
+import { Loading } from './services/loading';
 
 @Component({
   imports: [ Header, JobCard, InputFilter],
   selector: 'app-root',
   styleUrl: './app.scss',
   templateUrl: './app.html',
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class App {
   protected readonly title = signal('frontend');
@@ -17,41 +20,14 @@ export class App {
   jobsFilter = signal('');
   jobsStatus = signal<statusJob>('Todos');
 
+  private jobsService = inject(JobsService);
+  protected loadingService = inject(Loading);
+
   ngOnInit() {
-      this.jobs.set([
-        {
-          id: 1,
-          titleJob: 'Desenvolvedor Frontend Angular',
-          company: 'Stefanini Group',
-          local: 'São Paulo, SP',
-          technology: ['Angular', 'TypeScript', 'NgRx', 'RxJS'],
-          model: 'remoto',
-          statusJob: 'Aplicado',
-          applicationDate: new Date('2026-12-07'),
-          salary: 'R$ 8.500 - R$ 11.000',
-          benefits: ['VA/VR', 'Plano de Saúde']
-        },
-        {
-          id: 2,
-          titleJob: 'Dev Frontend Pleno (Vue / TS)',
-          company: 'Localiza&Co',
-          local: 'Belo Horizonte, MG',
-          technology: ['Vue.js', 'TypeScript', 'Pinia', 'Tailwind'],
-          model: 'hibrido',
-          statusJob: 'Entrevista',
-          applicationDate: new Date('2026-12-05'),
-          salary: 'R$ 9.500 - R$ 12.000'
-        },
-        {
-          id: 3,
-          titleJob: 'Engenheiro .NET + Angular',
-          company: 'Itaú Unibanco',
-          local: 'São Paulo, SP',
-          technology: ['Angular', '.NET 8', 'C#', 'SQL Server'],
-          model: 'hibrido',
-          statusJob: 'Não Aplicado'
-        }
-    ]);
+      this.jobsService.getJobs().subscribe({
+          next:(data) => this.jobs.set(data),
+          error: (err) => console.error('Erro ao buscar vagas:', err),
+      });
   }
 
   valueReturnFilter = computed(() => {

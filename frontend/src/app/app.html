@@ -1,58 +1,61 @@
 <app-header/>
-<main class="content">
-  <section class="filters-bar">
-    <div class="search-box">
-      <app-input-filter
-        placeholder="Buscar vaga, empresa ou tecnologia..."
-        (valueChange)="jobsFilter.set($event)"
-      />
-    </div>
-
-    <div class="status-filters">
-      <div class="status-filters">
-        <button
-          type="button"
-          class="filter-pill"
-          [class.active]="jobsStatus() === 'Todos'"
-          (click)="jobsStatus.set('Todos')"
-        >
-          Todas ({{ statusCount().todos }})
-        </button>
-
-        <button
-          type="button"
-          class="filter-pill"
-          [class.active]="jobsStatus() === 'Não Aplicado'"
-          (click)="jobsStatus.set('Não Aplicado')"
-        >
-          Não Aplicado ({{ statusCount().naoAplicado }})
-        </button>
-
-        <button
-          type="button"
-          class="filter-pill"
-          [class.active]="jobsStatus() === 'Aplicado'"
-          (click)="jobsStatus.set('Aplicado')"
-        >
-          Aplicado ({{ statusCount().aplicado }})
-        </button>
-
-        <button
-          type="button"
-          class="filter-pill"
-          [class.active]="jobsStatus() === 'Entrevista'"
-          (click)="jobsStatus.set('Entrevista')"
-        >
-          Entrevista ({{ statusCount().entrevista }})
-        </button>
+@if (!loadingService.isLoading()) {
+  <main class="content">
+    <section class="filters-bar">
+      <div class="search-box">
+        <app-input-filter
+          placeholder="Buscar vaga, empresa ou tecnologia..."
+          (valueChange)="jobsFilter.set($event)"
+        />
       </div>
-    </div>
-  </section>
-  <section class="jobs-grid">
-    @for (item of valueReturnFilter(); track item.id) {
-        <app-job-card [job]="item" />
-      } @empty {
-        <p>Nenhuma vaga cadastrada no momento.</p>
-      }
-  </section>
-</main>
+  
+        <div class="status-filters">
+          <button
+            type="button"
+            class="filter-pill"
+            [class.active]="jobsStatus() === 'Todos'"
+            (click)="jobsStatus.set('Todos')"
+          >
+            Todas ({{ statusCount().todos }})
+          </button>
+  
+          <button
+            type="button"
+            class="filter-pill"
+            [class.active]="jobsStatus() === 'Não Aplicado'"
+            (click)="jobsStatus.set('Não Aplicado')"
+          >
+            Não Aplicado ({{ statusCount().naoAplicado }})
+          </button>
+  
+          <button
+            type="button"
+            class="filter-pill"
+            [class.active]="jobsStatus() === 'Aplicado'"
+            (click)="jobsStatus.set('Aplicado')"
+          >
+            Aplicado ({{ statusCount().aplicado }})
+          </button>
+  
+          <button
+            type="button"
+            class="filter-pill"
+            [class.active]="jobsStatus() === 'Entrevista'"
+            (click)="jobsStatus.set('Entrevista')"
+          >
+            Entrevista ({{ statusCount().entrevista }})
+          </button>
+        </div>
+    </section>
+    <section class="jobs-grid">
+      @for (item of valueReturnFilter(); track item.id) {
+          <app-job-card [job]="item" />
+        } @empty {
+          <p>Nenhuma vaga cadastrada no momento.</p>
+        }
+    </section>
+  </main>
+  
+} @else {
+    <span>Carregando vagas...</span>
+}
