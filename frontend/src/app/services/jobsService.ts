@@ -1,23 +1,39 @@
 import { HttpClient } from '@angular/common/http';
-import { inject, Service } from '@angular/core';
+import { inject, Injectable } from '@angular/core';
 import { Job } from '../models/job.model';
-import { map } from 'rxjs';
-
-@Service()
+import { catchError, filter, map, of } from 'rxjs';
+@Injectable({
+  providedIn: 'root',
+})
 export class JobsService {
     private http = inject(HttpClient);
 
-    getJobs(){
+    getJobs(term:string = ''){
+        const normalizedTerm = term.trim().toLocaleLowerCase();
         return this.http.get<Job[]>('/jobs.json').pipe(
-            map((jobs) => 
-                jobs.map((job) =>({
-                    ...job,
-                    applicationDate: job.applicationDate
-                    ? new Date(job.applicationDate)
-                    : undefined,
-                })
-            ))
-        )
+            map((jobs) =>
+                jobs
+                    .map((job) => ({
+                        ...job,
+                        applicationDate: job.applicationDate
+                            ? new Date(job.applicationDate)
+                            : undefined,
+                    }))
+                    .filter((job) => {
+                        if (!normalizedTerm) return true;
+                        return (
+                            job.titleJob.toLowerCase().includes(normalizedTerm) ||
+                            job.company.toLowerCase().includes(normalizedTerm) ||
+                            job.technology.some((tech) =>
+                                tech.toLowerCase().includes(normalizedTerm)
+                            )
+                        );
+                    })
+            ),catchError((error) => {
+                console.error('Erro ao buscar vagas:', error);
+                return of([] as Job[]);
+            })
+        );
     }
 
 }

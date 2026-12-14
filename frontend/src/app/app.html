@@ -1,5 +1,4 @@
 <app-header/>
-@if (!loadingService.isLoading()) {
   <main class="content">
     <section class="filters-bar">
       <div class="search-box">
@@ -47,15 +46,15 @@
           </button>
         </div>
     </section>
+    @if (!loadingService.isLoading()) {
     <section class="jobs-grid">
       @for (item of valueReturnFilter(); track item.id) {
           <app-job-card [job]="item" />
         } @empty {
           <p>Nenhuma vaga cadastrada no momento.</p>
         }
-    </section>
+    </section> 
+    }@else {
+      <span>Carregando vagas...</span>
+    }
   </main>
-  
-} @else {
-    <span>Carregando vagas...</span>
-}

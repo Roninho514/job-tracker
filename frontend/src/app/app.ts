@@ -5,6 +5,8 @@ import { JobCard } from './components/job-card/job-card';
 import { InputFilter } from './components/shared/input-filter/input-filter';
 import { JobsService } from './services/jobsService';
 import { Loading } from './services/loading';
+import { toObservable, toSignal } from '@angular/core/rxjs-interop';
+import { debounceTime, distinctUntilChanged, switchMap } from 'rxjs';
 
 @Component({
   imports: [ Header, JobCard, InputFilter],
@@ -16,19 +18,23 @@ import { Loading } from './services/loading';
 export class App {
   protected readonly title = signal('frontend');
 
-  jobs = signal<Job[]>([]);
   jobsFilter = signal('');
   jobsStatus = signal<statusJob>('Todos');
-
   private jobsService = inject(JobsService);
   protected loadingService = inject(Loading);
 
-  ngOnInit() {
-      this.jobsService.getJobs().subscribe({
-          next:(data) => this.jobs.set(data),
-          error: (err) => console.error('Erro ao buscar vagas:', err),
-      });
-  }
+  jobs = toSignal(
+    toObservable(this.jobsFilter).pipe(
+      debounceTime(400),
+      distinctUntilChanged(),
+      switchMap((termo) =>
+        this.jobsService.getJobs(termo)
+      )
+    ),
+    { initialValue: [] as Job[] }
+  );
+
+  
 
   valueReturnFilter = computed(() => {
     const term = this.jobsFilter().toLowerCase().trim();
@@ -46,6 +52,8 @@ export class App {
       return matchesStatus && matchesText;
     });
   });
+
+
 
   statusCount = computed(() => {
     const list = this.jobs();
