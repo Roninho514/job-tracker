@@ -45,6 +45,10 @@
             Entrevista ({{ statusCount().entrevista }})
           </button>
         </div>
+
+        <button type="button" class="btn-new-job" (click)="showForm.set(true)">
+          + Nova Vaga
+        </button>
     </section>
     @if (!loadingService.isLoading()) {
     <section class="jobs-grid">
@@ -56,5 +60,12 @@
     </section> 
     }@else {
       <span>Carregando vagas...</span>
+    }
+
+    @if (showForm()) {
+      <app-job-form
+        (jobCreated)="onJobCreated($event)"
+        (cancelled)="showForm.set(false)"
+      />
     }
   </main>

@@ -7,9 +7,10 @@ import { JobsService } from './services/jobsService';
 import { Loading } from './services/loading';
 import { toObservable, toSignal } from '@angular/core/rxjs-interop';
 import { debounceTime, distinctUntilChanged, switchMap } from 'rxjs';
+import { JobForm } from './components/job-form/job-form';
 
 @Component({
-  imports: [ Header, JobCard, InputFilter],
+  imports: [ Header, JobCard, InputFilter, JobForm],
   selector: 'app-root',
   styleUrl: './app.scss',
   templateUrl: './app.html',
@@ -22,6 +23,16 @@ export class App {
   jobsStatus = signal<statusJob>('Todos');
   private jobsService = inject(JobsService);
   protected loadingService = inject(Loading);
+
+  showForm = signal(false);
+  addedJobs = signal<Job[]>([]);
+
+  allJobs = computed(() => [...this.addedJobs(), ...this.jobs()]);
+
+  onJobCreated(newJob: Job): void {
+    this.addedJobs.update((list) => [newJob, ...list]);
+    this.showForm.set(false);
+  }
 
   jobs = toSignal(
     toObservable(this.jobsFilter).pipe(

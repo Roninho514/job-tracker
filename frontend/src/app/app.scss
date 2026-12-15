@@ -51,3 +51,21 @@
     font-weight: 600;
   }
 }
+
+.btn-new-job {
+  margin-left: auto;
+  background: #1d4ed8;
+  color: #ffffff;
+  border: none;
+  border-radius: 999px;
+  padding: 9px 18px;
+  font-family: inherit;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s ease;
+
+  &:hover {
+    background: #1e40af;
+  }
+}
