@@ -22,9 +22,10 @@
   </div>
 
   <nav class="topbar-tabs" aria-label="Navegação principal">
-    <a class="tab active">Minhas Vagas</a>
-    <a class="tab">Empresas</a>
-    <a class="tab">Estatísticas</a>
+    <a class="tab" routerLink="/home" routerLinkActive="active"
+    [routerLinkActiveOptions]="{ exact: true }">Minhas Vagas</a>
+    <a class="tab" routerLink="/empresas" routerLinkActive="active">Empresas</a>
+    <a class="tab" routerLink="/estatisticas" routerLinkActive="active">Estatísticas</a>
   </nav>
 
   <div class="user-profile">
