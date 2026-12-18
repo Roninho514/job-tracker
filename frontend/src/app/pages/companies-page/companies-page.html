@@ -1,1 +1,41 @@
-<p>companies-page works!</p>
+<main class="content">
+  <header class="page-header">
+    <h1>Empresas</h1>
+    <p>Empresas com vagas cadastradas no seu painel</p>
+  </header>
+
+  <section class="companies-grid">
+    @for (company of store.companiesSummary(); track company.company) {
+      <article class="company-card">
+        <div class="company-top">
+          <div class="company-badge">
+            {{ company.company.slice(0, 2).toUpperCase() }}
+          </div>
+          <div>
+            <h2>{{ company.company }}</h2>
+            <span class="company-local">{{ company.local }}</span>
+          </div>
+        </div>
+
+        <p class="company-count">
+          {{ company.totalJobs }}
+          {{ company.totalJobs === 1 ? 'vaga cadastrada' : 'vagas cadastradas' }}
+        </p>
+
+        <div class="tech-list">
+          @for (tech of company.technologies; track tech) {
+            <span class="tech-pill">{{ tech }}</span>
+          }
+        </div>
+
+        <div class="company-footer">
+          <span>Vaga: <strong>{{ company.latestRole }}</strong></span>
+          <span>Modelo: <strong>{{ company.model }}</strong></span>
+          <span>Status: <strong>{{ company.latestStatus }}</strong></span>
+        </div>
+      </article>
+    } @empty {
+      <p class="empty-msg">Nenhuma empresa encontrada.</p>
+    }
+  </section>
+</main>

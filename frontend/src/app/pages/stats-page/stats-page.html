@@ -1,1 +1,95 @@
-<p>stats-page works!</p>
+<main class="content">
+  <header class="page-header">
+    <h1>Estatísticas</h1>
+    <p>Visão geral e métricas das suas vagas</p>
+  </header>
+
+  <section class="kpi-grid">
+    <div class="kpi-card">
+      <span class="kpi-label">Total de Vagas</span>
+      <strong class="kpi-value">{{ store.statusCount().todos }}</strong>
+    </div>
+    <div class="kpi-card">
+      <span class="kpi-label">Não Aplicado</span>
+      <strong class="kpi-value">{{ store.statusCount().naoAplicado }}</strong>
+    </div>
+    <div class="kpi-card">
+      <span class="kpi-label">Aplicado</span>
+      <strong class="kpi-value">{{ store.statusCount().aplicado }}</strong>
+    </div>
+    <div class="kpi-card">
+      <span class="kpi-label">Entrevista</span>
+      <strong class="kpi-value">{{ store.statusCount().entrevista }}</strong>
+    </div>
+  </section>
+
+  <section class="charts-grid">
+    <div class="chart-card">
+      <h2>Distribuição por Status</h2>
+
+      <div class="bar-row">
+        <div class="bar-info">
+          <span>Não Aplicado</span>
+          <span>{{ store.statusCount().naoAplicado }} ({{ percent(store.statusCount().naoAplicado, store.statusCount().todos) }}%)</span>
+        </div>
+        <div class="bar-track">
+          <div class="bar-fill muted" [style.width.%]="percent(store.statusCount().naoAplicado, store.statusCount().todos)"></div>
+        </div>
+      </div>
+
+      <div class="bar-row">
+        <div class="bar-info">
+          <span>Aplicado</span>
+          <span>{{ store.statusCount().aplicado }} ({{ percent(store.statusCount().aplicado, store.statusCount().todos) }}%)</span>
+        </div>
+        <div class="bar-track">
+          <div class="bar-fill" [style.width.%]="percent(store.statusCount().aplicado, store.statusCount().todos)"></div>
+        </div>
+      </div>
+
+      <div class="bar-row">
+        <div class="bar-info">
+          <span>Entrevista</span>
+          <span>{{ store.statusCount().entrevista }} ({{ percent(store.statusCount().entrevista, store.statusCount().todos) }}%)</span>
+        </div>
+        <div class="bar-track">
+          <div class="bar-fill accent" [style.width.%]="percent(store.statusCount().entrevista, store.statusCount().todos)"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="chart-card">
+      <h2>Modelo de Trabalho</h2>
+
+      <div class="bar-row">
+        <div class="bar-info">
+          <span>Remoto</span>
+          <span>{{ store.modelSummary().remoto }} ({{ percent(store.modelSummary().remoto, store.statusCount().todos) }}%)</span>
+        </div>
+        <div class="bar-track">
+          <div class="bar-fill" [style.width.%]="percent(store.modelSummary().remoto, store.statusCount().todos)"></div>
+        </div>
+      </div>
+
+      <div class="bar-row">
+        <div class="bar-info">
+          <span>Híbrido</span>
+          <span>{{ store.modelSummary().hibrido }} ({{ percent(store.modelSummary().hibrido, store.statusCount().todos) }}%)</span>
+        </div>
+        <div class="bar-track">
+          <div class="bar-fill" [style.width.%]="percent(store.modelSummary().hibrido, store.statusCount().todos)"></div>
+        </div>
+      </div>
+
+      <div class="bar-row">
+        <div class="bar-info">
+          <span>Presencial</span>
+          <span>{{ store.modelSummary().presencial }} ({{ percent(store.modelSummary().presencial, store.statusCount().todos) }}%)</span>
+        </div>
+        <div class="bar-track">
+          <div class="bar-fill muted" [style.width.%]="percent(store.modelSummary().presencial, store.statusCount().todos)"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>

@@ -3,7 +3,7 @@
       <div class="search-box">
         <app-input-filter
           placeholder="Buscar vaga, empresa ou tecnologia..."
-          (valueChange)="jobsFilter.set($event)"
+          (valueChange)="store.setFilter($event)"
         />
       </div>
   
@@ -12,36 +12,36 @@
             type="button"
             class="filter-pill"
             [class.active]="jobsStatus() === 'Todos'"
-            (click)="jobsStatus.set('Todos')"
+            (click)="store.setStatus('Todos')"
           >
-            Todas ({{ statusCount().todos }})
+            Todas ({{ store.statusCount().todos }})
           </button>
   
           <button
             type="button"
             class="filter-pill"
-            [class.active]="jobsStatus() === 'Não Aplicado'"
-            (click)="jobsStatus.set('Não Aplicado')"
+            [class.active]="store.status() === 'Não Aplicado'"
+            (click)="store.setStatus('Não Aplicado')"
           >
-            Não Aplicado ({{ statusCount().naoAplicado }})
+            Não Aplicado ({{ store.statusCount().naoAplicado }})
           </button>
   
           <button
             type="button"
             class="filter-pill"
-            [class.active]="jobsStatus() === 'Aplicado'"
-            (click)="jobsStatus.set('Aplicado')"
+            [class.active]="store.status() === 'Aplicado'"
+            (click)="store.setStatus('Aplicado')"
           >
-            Aplicado ({{ statusCount().aplicado }})
+            Aplicado ({{ store.statusCount().aplicado }})
           </button>
   
           <button
             type="button"
             class="filter-pill"
-            [class.active]="jobsStatus() === 'Entrevista'"
-            (click)="jobsStatus.set('Entrevista')"
+            [class.active]="store.status() === 'Entrevista'"
+            (click)="store.setStatus('Entrevista')"
           >
-            Entrevista ({{ statusCount().entrevista }})
+            Entrevista ({{ store.statusCount().entrevista }})
           </button>
         </div>
 
@@ -51,7 +51,7 @@
     </section>
     @if (!loadingService.isLoading()) {
     <section class="jobs-grid">
-      @for (item of valueReturnFilter(); track item.id) {
+      @for (item of store.filteredJobs(); track item.id) {
           <app-job-card [job]="item" />
         } @empty {
           <p>Nenhuma vaga cadastrada no momento.</p>

@@ -1,4 +1,5 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
+import { JobsStore } from '../../store/jobs.store';
 
 @Component({
   imports: [],
@@ -6,4 +7,6 @@ import { Component } from '@angular/core';
   styleUrl: './companies-page.scss',
   templateUrl: './companies-page.html',
 })
-export class CompaniesPage {}
+export class CompaniesPage {
+  readonly store = inject(JobsStore);
+}

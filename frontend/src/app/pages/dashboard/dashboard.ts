@@ -7,6 +7,7 @@ import { InputFilter } from '../../components/shared/input-filter/input-filter';
 import { Job, statusJob } from '../../models/job.model';
 import { JobsService } from '../../services/jobsService';
 import { Loading } from '../../services/loading';
+import { JobsStore } from '../../store/jobs.store';
 
 @Component({
   imports: [  JobCard, InputFilter, JobForm],
@@ -20,6 +21,7 @@ export class Dashboard {
   jobsFilter = signal('');
   jobsStatus = signal<statusJob>('Todos');
   private jobsService = inject(JobsService);
+  readonly store = inject(JobsStore);
   protected loadingService = inject(Loading);
 
   showForm = signal(false);
@@ -28,7 +30,7 @@ export class Dashboard {
   allJobs = computed(() => [...this.addedJobs(), ...this.jobs()]);
 
   onJobCreated(newJob: Job): void {
-    this.addedJobs.update((list) => [newJob, ...list]);
+    this.store.addJob(newJob);
     this.showForm.set(false);
   }
 
